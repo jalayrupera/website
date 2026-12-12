@@ -1,50 +1,41 @@
-import {
-  EMAIL,
-  GITHUB_URL,
-  LINKEDIN_URL,
-  PHONE_DISPLAY,
-  PHONE_HREF,
-  RESUME_FILE,
-  SITE_REPO_URL,
-} from '../data/profile';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_FILE } from '../data/profile';
+import '../styles/contact.css';
+
+function Arrow({ direction = 'out' }) {
+  return (
+    <svg className={`contact-arrow contact-arrow-${direction}`} viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M10 18V2M3 9l7-7 7 7" />
+    </svg>
+  );
+}
 
 export default function Contact() {
   return (
     <footer id="contact" className="contact">
       <div className="container">
-        <h2 className="contact-headline">
-          Open to full-stack and distributed-systems roles<span className="dot">.</span>
-        </h2>
-        <p className="contact-copy">
-          Happy to talk about queue architecture, scaling async workloads, or the interfaces that
-          sit in front of them.
-        </p>
-
-        <a href={`mailto:${EMAIL}`} className="contact-email">
-          {EMAIL}
-        </a>
-
-        <div className="contact-links">
-          <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
-          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-            GitHub ↗
+        <div className="contact-intro">
+          <h2>Let’s talk<span>.</span></h2>
+          <p>I’m open to full-stack engineering and distributed systems roles.</p>
+          <a href={`mailto:${EMAIL}`} className="contact-address">
+            {EMAIL} <Arrow />
           </a>
-          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-            LinkedIn ↗
-          </a>
-          <a href={RESUME_FILE} download>
-            Résumé ↓
-          </a>
-        </div>
-
-        <div className="contact-foot">
-          <span>© 2026 Jalay Rupera</span>
-          <span className="contact-colophon">
-            React and Vite, with the galaxy hand-written on a canvas.{' '}
-            <a href={SITE_REPO_URL} target="_blank" rel="noopener noreferrer">
-              Source ↗
+          <div className="contact-actions">
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+              GitHub <Arrow />
             </a>
-          </span>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              LinkedIn <Arrow />
+            </a>
+            <a href={RESUME_FILE} download>
+              Résumé <Arrow direction="down" />
+            </a>
+          </div>
+        </div>
+        <div className="contact-base">
+          <span>© {new Date().getFullYear()} Jalay Rupera</span>
+          <a href="#top">
+            Back to top <Arrow direction="up" />
+          </a>
         </div>
       </div>
     </footer>

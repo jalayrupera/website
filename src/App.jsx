@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 
-import Galaxy from './components/Galaxy';
-import Nebula from './components/Nebula';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Signal from './components/Signal';
@@ -18,9 +16,7 @@ function App() {
   }, []);
 
   return (
-    <div className="page">
-      <Galaxy />
-      <Nebula />
+    <>
       <Nav />
       <main>
         <Hero />
@@ -29,7 +25,7 @@ function App() {
         <Stack />
       </main>
       <Contact />
-    </div>
+    </>
   );
 }
 

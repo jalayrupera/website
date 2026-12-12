@@ -1,0 +1,130 @@
+.job {
+  --date-width: max(24%, 11rem);
+  border-top: 1px solid var(--line);
+}
+
+.job:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.job-heading {
+  display: grid;
+  grid-template-columns: var(--date-width) 1fr auto;
+  align-items: center;
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+  cursor: pointer;
+  list-style: none;
+}
+
+.job-heading::-webkit-details-marker {
+  display: none;
+}
+
+.job-heading:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.job-dates {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.job-company {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.job-role {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.job-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  margin-left: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: color 200ms, border-color 200ms;
+}
+
+.job-heading:is(:hover, :focus-visible) .job-toggle,
+.job[open] .job-toggle {
+  border-color: currentColor;
+  color: var(--accent);
+}
+
+.job-toggle::before,
+.job-toggle::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: 0.95rem;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.job-toggle::after {
+  transform: rotate(90deg);
+  transition: transform 220ms ease;
+}
+
+.job[open] .job-toggle::after {
+  transform: rotate(0);
+}
+
+.job-body {
+  margin-left: var(--date-width);
+  margin-right: 3.5rem;
+  max-width: 70ch;
+  padding-bottom: 2.25rem;
+  line-height: 1.65;
+}
+
+.job-highlights {
+  display: grid;
+  gap: 0.65rem;
+  margin-block: 1rem 1.35rem;
+  list-style: disc;
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+
+.job-highlights li::marker {
+  color: var(--accent);
+  font-size: 0.8em;
+}
+
+.job-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  font-size: 0.825rem;
+  font-weight: 500;
+  list-style: none;
+}
+
+@media (max-width: 700px) {
+  .job-heading {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.5rem;
+  }
+
+  .job-toggle {
+    grid-area: 1 / 2 / 3;
+    width: 2rem;
+  }
+
+  .job-body {
+    margin-inline: 0;
+  }
+}

@@ -1,94 +1,81 @@
 import { useEffect, useState } from 'react';
-import { Link as ScrollLink } from 'react-scroll';
-import { RESUME_FILE } from '../data/profile';
+import Sound from './Sound';
 
-const navItems = [
-  { to: 'experience', label: 'Experience' },
-  { to: 'stack', label: 'Stack' },
-  { to: 'contact', label: 'Contact' },
+const sections = [
+  { id: 'top', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'contact', label: 'Contact' },
 ];
 
-const ids = navItems.map((item) => item.to);
-
-/* react-scroll's own spy ran a section behind and could never light the
-   last link: contact is shorter than the viewport, so its top never
-   reaches the trigger line. Track the sections directly instead. */
-function useActiveSection() {
-  const [active, setActive] = useState(null);
+export default function Nav() {
+  const [active, setActive] = useState('top');
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    let frame = 0;
-
-    const read = () => {
-      frame = 0;
-      const doc = document.documentElement;
-
-      // At the very bottom the last section owns the nav, whether or not
-      // it was ever tall enough to cross the line on its own.
-      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
-        setActive(ids[ids.length - 1]);
-        return;
-      }
-
-      const line = window.scrollY + 140;
-      let current = null;
-      ids.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top + window.scrollY <= line) {
-          current = id;
-        }
-      });
-      setActive(current);
+    const targets = sections.map(({ id }) => document.getElementById(id));
+    const update = () => {
+      setScrolled(window.scrollY > 12);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd
+        ? targets.find(el => el.matches(':target') && el.getBoundingClientRect().top >= 76) ?? targets.at(-1)
+        : targets.findLast(el => el.getBoundingClientRect().top <= 112);
+      setActive(current?.id ?? 'top');
     };
-
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(read);
-    };
-
-    read();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('hashchange', update);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      window.removeEventListener('hashchange', update);
     };
   }, []);
 
-  return active;
-}
-
-export default function Nav() {
-  const active = useActiveSection();
-
   return (
-    <nav className="nav">
+    <nav
+      aria-label="Main"
+      className={`nav${scrolled || open ? ' nav-paper' : ''}`}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={event => {
+        if (open && event.key === 'Escape') {
+          setOpen(false);
+          event.currentTarget.querySelector('button[aria-expanded]').focus();
+        }
+      }}
+    >
       <div className="container nav-inner">
-        <ScrollLink to="top" smooth offset={-80} duration={500} className="nav-logo">
-          J<span className="nav-logo-dot">·</span>RUPERA
-        </ScrollLink>
-
-        <div className="nav-right">
-          <div className="nav-links">
-            {navItems.map((item) => (
-              <ScrollLink
-                key={item.to}
-                to={item.to}
-                smooth
-                offset={-90}
-                duration={500}
-                className={`nav-link${active === item.to ? ' active' : ''}`}
-              >
-                {item.label}
-              </ScrollLink>
-            ))}
-          </div>
-
-          <a href={RESUME_FILE} download className="nav-resume">
-            Résumé ↓
-          </a>
+        <a href="#top" aria-label="Jalay Rupera, home" className="nav-logo" onClick={() => setOpen(false)}>
+          <img src="./favicon.svg" width="64" height="48" alt="" />
+        </a>
+        <button
+          className="nav-menu"
+          type="button"
+          aria-label="Navigation menu"
+          aria-controls="nav-links"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <span />
+          <span />
+        </button>
+        <div id="nav-links" className={`nav-links${open ? ' nav-open' : ''}`}>
+          {sections.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? 'location' : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
         </div>
+        <Sound />
       </div>
     </nav>
   );

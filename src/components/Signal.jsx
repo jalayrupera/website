@@ -2,9 +2,9 @@ import useCountUp from '../hooks/useCountUp';
 
 const readouts = [
   { to: 344, suffix: 'K+', label: 'Eligibility checks per week' },
-  { to: 35, suffix: '×', label: 'Throughput scaled' },
+  { to: 35, suffix: '×', label: 'Increase in throughput' },
   { to: 50, suffix: '+', label: 'Hospitals & clinics' },
-  { to: 2.5, prefix: '$', suffix: 'M+', label: 'Company ARR contributed', decimals: 1 },
+  { to: 2.5, prefix: '$', suffix: 'M+', label: 'Company ARR', decimals: 1 },
 ];
 
 function Readout({ item }) {
@@ -16,7 +16,7 @@ function Readout({ item }) {
       <div ref={ref} className="signal-val">
         {item.prefix}
         {shown}
-        {item.suffix}
+        <span>{item.suffix}</span>
       </div>
       <div className="signal-label">{item.label}</div>
     </div>
