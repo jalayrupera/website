@@ -55,10 +55,6 @@ export function trackLinkClicks() {
 
     const href = link.getAttribute('href') || '';
 
-    if (link.hasAttribute('download')) {
-      track('resume_download', { file_name: href });
-      return;
-    }
     if (href.startsWith('mailto:')) {
       track('contact_click', { method: 'email' });
       return;

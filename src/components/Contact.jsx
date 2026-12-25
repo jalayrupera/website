@@ -1,4 +1,4 @@
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_FILE } from '../data/profile';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../data/profile';
 import '../styles/contact.css';
 
 function Arrow({ direction = 'out' }) {
@@ -25,9 +25,6 @@ export default function Contact() {
             </a>
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
               LinkedIn <Arrow />
-            </a>
-            <a href={RESUME_FILE} download>
-              Résumé <Arrow direction="down" />
             </a>
           </div>
         </div>

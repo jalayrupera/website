@@ -58,10 +58,6 @@
   transform: rotate(45deg);
 }
 
-.contact-arrow-down {
-  transform: rotate(180deg);
-}
-
 .contact-address .contact-arrow {
   stroke-width: 1.2;
 }
@@ -72,10 +68,6 @@
 
 .contact a:hover .contact-arrow-up {
   transform: translateY(-15%);
-}
-
-.contact a:hover .contact-arrow-down {
-  transform: translateY(15%) rotate(180deg);
 }
 
 .contact-actions,
